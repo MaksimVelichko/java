@@ -1,0 +1,17 @@
+com\example\timetracking\Main.class
+com\example\timetracking\repository\jdbc\JdbcRepositorySupport.class
+com\example\timetracking\repository\jdbc\JdbcRepositorySupport$RowMapper.class
+com\example\timetracking\repository\jdbc\JdbcRepositorySupport$StatementBinder.class
+com\example\timetracking\model\Absence.class
+com\example\timetracking\service\EmployeeService.class
+com\example\timetracking\service\TimeRecordService.class
+com\example\timetracking\model\Entity.class
+com\example\timetracking\model\TimeRecord.class
+com\example\timetracking\repository\jdbc\DatabaseManager.class
+com\example\timetracking\repository\jdbc\JdbcEmployeeRepository.class
+com\example\timetracking\controller\ConsoleController.class
+com\example\timetracking\model\Employee.class
+com\example\timetracking\repository\Repository.class
+com\example\timetracking\service\AbsenceService.class
+com\example\timetracking\repository\jdbc\JdbcAbsenceRepository.class
+com\example\timetracking\repository\jdbc\JdbcTimeRecordRepository.class

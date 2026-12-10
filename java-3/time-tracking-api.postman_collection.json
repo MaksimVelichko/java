@@ -1,0 +1,256 @@
+{
+  "info": {
+    "name": "Time Tracking API (v3 - Servlets + JDBC + H2)",
+    "description": "Коллекция запросов для проверки сервлетов учёта рабочего времени в Postman.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "System",
+      "item": [
+        {
+          "name": "Health check",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/system/health"
+          }
+        },
+        {
+          "name": "Seed demo data (if empty)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/system/seed"
+          }
+        },
+        {
+          "name": "Clear database",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/system/clear"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Employees",
+      "item": [
+        {
+          "name": "Get all employees",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/employees"
+          }
+        },
+        {
+          "name": "Get employee by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/employees/1"
+          }
+        },
+        {
+          "name": "Get employee absences",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/employees/1/absences"
+          }
+        },
+        {
+          "name": "Get employee time records",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/employees/1/time-records"
+          }
+        },
+        {
+          "name": "Get employee work & earnings report",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/employees/1/report"
+          }
+        },
+        {
+          "name": "Create employee",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Ольга Кузнецова\",\n  \"hourlyRate\": 720.00\n}"
+            },
+            "url": "{{baseUrl}}/api/employees"
+          }
+        },
+        {
+          "name": "Update employee",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Ольга Кузнецова\",\n  \"hourlyRate\": 800.00\n}"
+            },
+            "url": "{{baseUrl}}/api/employees/4"
+          }
+        },
+        {
+          "name": "Delete employee",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/employees/4"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Absences",
+      "item": [
+        {
+          "name": "Get all absences",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/absences"
+          }
+        },
+        {
+          "name": "Get absences by employeeId",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/absences?employeeId=1"
+          }
+        },
+        {
+          "name": "Get absence by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/absences/1"
+          }
+        },
+        {
+          "name": "Create absence",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"employeeId\": 2,\n  \"startDate\": \"2026-12-15\",\n  \"endDate\": \"2026-12-18\",\n  \"reason\": \"Больничный\"\n}"
+            },
+            "url": "{{baseUrl}}/api/absences"
+          }
+        },
+        {
+          "name": "Update absence",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"employeeId\": 2,\n  \"startDate\": \"2026-12-15\",\n  \"endDate\": \"2026-12-20\",\n  \"reason\": \"Отпуск\"\n}"
+            },
+            "url": "{{baseUrl}}/api/absences/2"
+          }
+        },
+        {
+          "name": "Delete absence",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/absences/2"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Time Records",
+      "item": [
+        {
+          "name": "Get all time records",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/time-records"
+          }
+        },
+        {
+          "name": "Get time records by employeeId",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/time-records?employeeId=1"
+          }
+        },
+        {
+          "name": "Get time record by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/time-records/1"
+          }
+        },
+        {
+          "name": "Create time record",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"employeeId\": 2,\n  \"date\": \"2026-12-06\",\n  \"hours\": 8.5\n}"
+            },
+            "url": "{{baseUrl}}/api/time-records"
+          }
+        },
+        {
+          "name": "Update time record",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"employeeId\": 2,\n  \"date\": \"2026-12-06\",\n  \"hours\": 7.0\n}"
+            },
+            "url": "{{baseUrl}}/api/time-records/4"
+          }
+        },
+        {
+          "name": "Delete time record",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/time-records/4"
+          }
+        }
+      ]
+    }
+  ]
+}
